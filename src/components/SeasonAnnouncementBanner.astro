@@ -1,0 +1,90 @@
+---
+import '../styles/season-announcement-banner.css';
+---
+
+<div class="season-split" data-season-split role="group" aria-label="Special announcements">
+	<button
+		type="button"
+		class="season-split__side season-split__side--s3"
+		data-s3-open
+		aria-haspopup="dialog"
+		aria-controls="s3-announcement"
+	>
+		<span class="season-split__label">
+			<span class="season-split__label-full">💰 Season 3 Funding Announcement 💰</span>
+			<span class="season-split__label-short">💰 Season 3 💰</span>
+		</span>
+	</button>
+
+	<button
+		type="button"
+		class="season-split__side season-split__side--s2"
+		data-s2-banner
+		aria-haspopup="dialog"
+		aria-controls="s2-announcement"
+	>
+		<span class="season-split__label">
+			<span class="season-split__label-full">🎉 Season 2 · Special Announcement 🎊</span>
+			<span class="season-split__label-short">🎉 Season 2 🎊</span>
+		</span>
+	</button>
+
+	<svg
+		class="season-split__frame season-split__frame--s3"
+		data-split-frame="s3"
+		aria-hidden="true"
+		preserveAspectRatio="none"
+	>
+		<polygon fill="none" vector-effect="non-scaling-stroke"></polygon>
+	</svg>
+	<svg
+		class="season-split__frame season-split__frame--s2"
+		data-split-frame="s2"
+		aria-hidden="true"
+		preserveAspectRatio="none"
+	>
+		<polygon fill="none" vector-effect="non-scaling-stroke"></polygon>
+	</svg>
+
+	<span class="season-split__sheen" aria-hidden="true">
+		<span class="season-split__sheen-band season-split__sheen-band--on-blue"></span>
+		<span class="season-split__sheen-band season-split__sheen-band--on-white"></span>
+	</span>
+</div>
+
+<script>
+	function resolveLengthPx(root: HTMLElement, value: string) {
+		const probe = document.createElement('div');
+		probe.style.cssText = `position:absolute;visibility:hidden;width:${value.trim()};pointer-events:none;`;
+		root.appendChild(probe);
+		const px = probe.offsetWidth;
+		probe.remove();
+		return px;
+	}
+
+	function syncSplitFrames(root: HTMLElement) {
+		const { width, height } = root.getBoundingClientRect();
+		if (width < 1 || height < 1) return;
+
+		const leanPx = resolveLengthPx(root, getComputedStyle(root).getPropertyValue('--split-lean'));
+		const mid = width / 2;
+		const s3 = `0,0 ${mid + leanPx},0 ${mid - leanPx},${height} 0,${height}`;
+		const s2 = `${mid + leanPx},0 ${width},0 ${width},${height} ${mid - leanPx},${height}`;
+
+		for (const frame of root.querySelectorAll<SVGSVGElement>('[data-split-frame]')) {
+			const which = frame.dataset.splitFrame;
+			const polygon = frame.querySelector('polygon');
+			if (!polygon || !which) continue;
+			frame.setAttribute('viewBox', `0 0 ${width} ${height}`);
+			polygon.setAttribute('points', which === 's3' ? s3 : s2);
+		}
+	}
+
+	const root = document.querySelector<HTMLElement>('[data-season-split]');
+	if (root) {
+		const sync = () => syncSplitFrames(root);
+		sync();
+		const ro = new ResizeObserver(sync);
+		ro.observe(root);
+	}
+</script>

@@ -2,10 +2,6 @@
 import '../styles/season3-announcement.css';
 ---
 
-<button type="button" class="season-banner s3-banner" data-s3-open aria-haspopup="dialog" aria-controls="s3-announcement">
-	<span class="season-banner__text">🎉 SEASON 3 - SPECIAL ANNOUNCEMENT 🎊</span>
-</button>
-
 <dialog id="s3-announcement" class="s3-show" aria-label="RN Racing Season 3 is funded by Notable Capital">
 	<div class="s3-controls">
 		<button type="button" data-s3-mute aria-pressed="false">Mute</button>
@@ -23,12 +19,12 @@ import '../styles/season3-announcement.css';
 		))}
 	</div>
 	<div class="s3-reveal">
-		<h2 class="s3-headline">RN Racing has been funded</h2>
+		<h2 class="s3-headline">💰 RN Racing raises Series A 💰</h2>
 		<div class="s3-logo-fade">
 			<img class="s3-logo" src="/season-3/notable-capital.png" width="682" height="360" alt="By Notable Capital" />
-			<span class="season-press-tag">see the <a href="/press-releases/notable-capital-series-a">press release</a></span>
 		</div>
 	</div>
+	<a class="season-press-tag s3-press" href="/press-releases/notable-capital-series-a">see the press release</a>
 
 	<audio src="/season-3/final-countdown.mp3" preload="metadata" loop></audio>
 </dialog>
@@ -52,6 +48,10 @@ import '../styles/season3-announcement.css';
 		mute.addEventListener('click', () => {
 			audio.muted = !audio.muted;
 			mute.setAttribute('aria-pressed', String(audio.muted));
+		});
+
+		dialog.addEventListener('click', (event) => {
+			if (event.target === dialog) dialog.close();
 		});
 
 		dialog.addEventListener('close', () => {

@@ -1,8 +1,3 @@
-.s3-banner {
-	--season-banner-color: #057a42;
-	--season-banner-hover: color-mix(in srgb, var(--season-banner-color) 90%, #000);
-}
-
 .s3-controls button:focus-visible {
 	outline: 3px solid #ffd400;
 	outline-offset: -4px;
@@ -131,6 +126,17 @@ html:has(.s3-show[open]) {
 	border-radius: 0.25rem;
 	box-shadow: 0 1.4rem 3.5rem #0009;
 	animation: s3-logo-float 5s var(--logo-fade-end) ease-in-out infinite backwards;
+}
+
+.s3-press {
+	position: absolute;
+	z-index: 2;
+	left: 0;
+	right: 0;
+	bottom: max(1.15rem, env(safe-area-inset-bottom));
+	width: max-content;
+	margin: 0 auto;
+	animation: s3-logo-fade var(--logo-fade-duration) var(--logo-fade-delay) ease-out both;
 }
 
 @keyframes s3-headline-pop {

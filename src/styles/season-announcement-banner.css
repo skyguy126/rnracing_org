@@ -1,0 +1,381 @@
+/* Shared homepage announcement strip: diagonal split, one season per half. */
+
+.season-split {
+	/* Logo edges measure ~12.4° from vertical; nudged up for a bit more drama. */
+	--logo-diag-angle: 16deg;
+	--banner-height: 2.75rem;
+	/* lean such that tan(angle) = (2 * lean) / height — matches logo skew at any bar size. */
+	--split-lean: calc(var(--banner-height) * tan(var(--logo-diag-angle)) / 2);
+	--split-pad: clamp(0.65rem, 2vw, 1.25rem);
+	--sheen-width: 18rem;
+	position: relative;
+	z-index: 90;
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	align-items: stretch;
+	width: 100%;
+	min-height: var(--banner-height);
+	margin: 0;
+	border: 0;
+	border-bottom: 1px solid color-mix(in srgb, var(--blue) 55%, var(--border));
+	background: var(--bg);
+	overflow: hidden;
+	isolation: isolate;
+	container-type: inline-size;
+	container-name: season-split;
+}
+
+.season-split__side {
+	position: absolute;
+	inset: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	margin: 0;
+	border: 0;
+	cursor: pointer;
+	font-family: var(--font-body);
+	font-size: clamp(0.75rem, 1.55vw, 1.05rem);
+	font-weight: 600;
+	letter-spacing: 0.015em;
+	line-height: 1.2;
+	text-align: center;
+	text-transform: uppercase;
+	white-space: nowrap;
+	-webkit-tap-highlight-color: transparent;
+	touch-action: manipulation;
+	user-select: none;
+	transition:
+		opacity 160ms ease,
+		color 160ms ease,
+		background-color 160ms ease;
+}
+
+.season-split__side--s3 {
+	z-index: 1;
+	padding: 0.5rem calc(50% + var(--split-lean) + var(--split-pad)) 0.55rem
+		max(var(--split-pad), env(safe-area-inset-left));
+	background: var(--blue);
+	color: var(--white);
+	clip-path: polygon(
+		0 0,
+		calc(50% + var(--split-lean)) 0,
+		calc(50% - var(--split-lean)) 100%,
+		0 100%
+	);
+}
+
+.season-split__side--s2 {
+	z-index: 1;
+	padding: 0.5rem max(var(--split-pad), env(safe-area-inset-right)) 0.55rem
+		calc(50% + var(--split-lean) + var(--split-pad));
+	background: var(--white);
+	color: var(--black);
+	clip-path: polygon(
+		calc(50% + var(--split-lean)) 0,
+		100% 0,
+		100% 100%,
+		calc(50% - var(--split-lean)) 100%
+	);
+}
+
+/*
+ * Hover frames sit above the clipped buttons so the stroke isn't shaved.
+ * SVG vector-effect keeps diagonal thickness equal to the horizontal edges.
+ */
+.season-split__frame {
+	position: absolute;
+	inset: 0;
+	z-index: 4;
+	width: 100%;
+	height: 100%;
+	pointer-events: none;
+	overflow: visible;
+	opacity: 0;
+	transition: opacity 160ms ease;
+}
+
+.season-split__frame polygon {
+	stroke-width: 2.5px;
+	vector-effect: non-scaling-stroke;
+	shape-rendering: geometricPrecision;
+}
+
+.season-split__frame--s3 polygon {
+	stroke: rgb(255 255 255 / 0.95);
+}
+
+.season-split__frame--s2 polygon {
+	stroke: color-mix(in srgb, var(--blue) 85%, transparent);
+}
+
+.season-split__label {
+	position: relative;
+	z-index: 1;
+	display: block;
+	max-width: none;
+	white-space: nowrap;
+	transition: transform 160ms ease;
+}
+
+.season-split__label-short {
+	display: none;
+}
+
+/* Sheen: fixed-width feather strip; fixed cycle time so it always feels fast. */
+.season-split__sheen {
+	position: absolute;
+	inset: 0;
+	z-index: 2;
+	pointer-events: none;
+	overflow: hidden;
+}
+
+.season-split__sheen-band {
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+	overflow: hidden;
+}
+
+.season-split__sheen-band::before {
+	content: '';
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	left: 0;
+	width: var(--sheen-width);
+	transform: translateX(-100%);
+	pointer-events: none;
+}
+
+.season-split__sheen-band--on-blue {
+	clip-path: polygon(
+		0 0,
+		calc(50% + var(--split-lean)) 0,
+		calc(50% - var(--split-lean)) 100%,
+		0 100%
+	);
+}
+
+.season-split__sheen-band--on-blue::before {
+	background: linear-gradient(
+		90deg,
+		transparent 0%,
+		rgb(255 255 255 / 0.06) 18%,
+		rgb(255 255 255 / 0.22) 38%,
+		rgb(255 255 255 / 0.5) 50%,
+		rgb(255 255 255 / 0.22) 62%,
+		rgb(255 255 255 / 0.06) 82%,
+		transparent 100%
+	);
+}
+
+.season-split__sheen-band--on-white {
+	clip-path: polygon(
+		calc(50% + var(--split-lean)) 0,
+		100% 0,
+		100% 100%,
+		calc(50% - var(--split-lean)) 100%
+	);
+}
+
+.season-split__sheen-band--on-white::before {
+	background: linear-gradient(
+		90deg,
+		transparent 0%,
+		rgb(0 0 0 / 0.03) 18%,
+		rgb(0 0 0 / 0.1) 38%,
+		rgb(0 0 0 / 0.26) 50%,
+		rgb(0 0 0 / 0.1) 62%,
+		rgb(0 0 0 / 0.03) 82%,
+		transparent 100%
+	);
+}
+
+body.nav-menu-open .season-split {
+	visibility: hidden;
+}
+
+.season-split__side:disabled {
+	cursor: default;
+}
+
+.season-split__side--s3:focus-visible {
+	outline: 2px solid var(--white);
+	outline-offset: -3px;
+	z-index: 3;
+}
+
+.season-split__side--s2:focus-visible {
+	outline: 2px solid var(--blue);
+	outline-offset: -3px;
+	z-index: 3;
+}
+
+/* Hover / press: lift the active half, ease the other back. */
+@media (hover: hover) and (pointer: fine) {
+	.season-split:has(.season-split__side--s3:hover) .season-split__side--s3 {
+		background: var(--blue-soft);
+		z-index: 3;
+	}
+
+	.season-split:has(.season-split__side--s3:hover) .season-split__frame--s3 {
+		opacity: 1;
+	}
+
+	.season-split:has(.season-split__side--s3:hover) .season-split__side--s3 .season-split__label {
+		transform: scale(1.05);
+	}
+
+	.season-split:has(.season-split__side--s3:hover) .season-split__side--s2 {
+		opacity: 0.78;
+	}
+
+	.season-split:has(.season-split__side--s2:hover) .season-split__side--s2 {
+		background: color-mix(in srgb, var(--white) 78%, var(--blue));
+		z-index: 3;
+	}
+
+	.season-split:has(.season-split__side--s2:hover) .season-split__frame--s2 {
+		opacity: 1;
+	}
+
+	.season-split:has(.season-split__side--s2:hover) .season-split__side--s2 .season-split__label {
+		transform: scale(1.05);
+	}
+
+	.season-split:has(.season-split__side--s2:hover) .season-split__side--s3 {
+		opacity: 0.78;
+	}
+}
+
+.season-split__side--s3:active:not(:disabled) {
+	background: color-mix(in srgb, var(--blue) 82%, #000);
+}
+
+.season-split__side--s2:active:not(:disabled) {
+	background: color-mix(in srgb, var(--white) 82%, var(--blue));
+}
+
+.season-split__side:active:not(:disabled) .season-split__label {
+	transform: scale(1.02);
+}
+
+/* Light theme: white half must separate from page bg; keep token-based blues. */
+[data-theme='light'] .season-split {
+	border-bottom-color: color-mix(in srgb, var(--accent) 40%, var(--border));
+}
+
+[data-theme='light'] .season-split__side--s3 {
+	background: var(--accent);
+	color: var(--white);
+}
+
+[data-theme='light'] .season-split__side--s2 {
+	background: var(--surface);
+	color: var(--text);
+	box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--border) 80%, transparent);
+}
+
+@media (hover: hover) and (pointer: fine) {
+	[data-theme='light'] .season-split:has(.season-split__side--s3:hover) .season-split__side--s3 {
+		background: var(--accent-hover);
+	}
+
+	[data-theme='light'] .season-split:has(.season-split__side--s2:hover) .season-split__side--s2 {
+		background: color-mix(in srgb, var(--surface) 86%, var(--accent));
+	}
+
+	[data-theme='light'] .season-split__frame--s2 polygon {
+		stroke: color-mix(in srgb, var(--accent) 85%, transparent);
+	}
+}
+
+[data-theme='light'] .season-split__side--s3:active:not(:disabled) {
+	background: color-mix(in srgb, var(--accent) 82%, #000);
+}
+
+[data-theme='light'] .season-split__side--s2:focus-visible {
+	outline-color: var(--accent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.season-split__sheen-band::before {
+		/* Fast linear sweep, then a long hold before the next pass. */
+		animation: season-split-sheen 3.2s linear infinite;
+	}
+}
+
+@keyframes season-split-sheen {
+	0% {
+		transform: translateX(-100%);
+	}
+
+	32% {
+		transform: translateX(100cqw);
+	}
+
+	100% {
+		transform: translateX(100cqw);
+	}
+}
+
+@media (max-width: 900px) {
+	.season-split {
+		--banner-height: 3rem;
+		min-height: var(--banner-height);
+	}
+
+	.season-split__side {
+		font-size: clamp(0.72rem, 2.2vw, 0.95rem);
+		letter-spacing: 0.01em;
+	}
+}
+
+/* Phone only: shorten copy; keep the emoji bookends. */
+@media (max-width: 640px) {
+	.season-split {
+		--banner-height: 3.15rem;
+		min-height: var(--banner-height);
+	}
+
+	.season-split__side {
+		font-size: clamp(0.78rem, 3.4vw, 0.92rem);
+		font-weight: 600;
+	}
+
+	.season-split__label-full {
+		display: none;
+	}
+
+	.season-split__label-short {
+		display: inline;
+	}
+
+	.season-split__side--s3 {
+		justify-content: center;
+		padding-inline-start: max(0.55rem, env(safe-area-inset-left));
+		padding-inline-end: calc(50% + var(--split-lean) + 0.35rem);
+	}
+
+	.season-split__side--s2 {
+		justify-content: center;
+		padding-inline-start: calc(50% + var(--split-lean) + 0.35rem);
+		padding-inline-end: max(0.55rem, env(safe-area-inset-right));
+	}
+}
+
+@media (max-width: 380px) {
+	.season-split__side {
+		font-size: 0.72rem;
+		letter-spacing: 0;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.season-split__side,
+	.season-split__label {
+		transition: none;
+	}
+}

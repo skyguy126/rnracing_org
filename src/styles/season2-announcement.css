@@ -1,127 +1,55 @@
 /* Homepage Season 2 reveal.
    Stack inside the overlay: dimmer < confetti < emblem < dismiss.
-   The overlay itself is above the navbar (100) and the RN mode badge (500). */
-
-.season-banner {
-	position: relative;
-	z-index: 90;
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	width: 100%;
-	min-height: 2.75rem;
-	margin: 0;
-	padding: 0.5rem max(0.75rem, env(safe-area-inset-right)) 0.55rem
-		max(0.75rem, env(safe-area-inset-left));
-	border: 0;
-	border-bottom: 1px solid color-mix(in srgb, var(--season-banner-color, var(--blue)) 72%, #000);
-	background-color: var(--bg);
-	box-shadow: none;
-	color: #fff;
-	cursor: pointer;
-	font-family: var(--font-body);
-	font-size: clamp(0.875rem, 2.5vw, 1.125rem);
-	font-weight: 600;
-	letter-spacing: 0.01em;
-	line-height: 1.35;
-	text-align: center;
-	text-wrap: balance;
-	-webkit-tap-highlight-color: transparent;
-	touch-action: manipulation;
-	user-select: none;
-	overflow: hidden;
-}
-
-.season-banner__text {
-	position: relative;
-	z-index: 2;
-	display: block;
-	max-width: 72rem;
-}
+   The overlay itself is above the navbar (100) and the RN mode badge (500).
+   Banner chrome lives in season-announcement-banner.css. */
 
 .season-press-tag {
 	display: table;
-	margin: 0.75rem auto 0;
-	padding: 0.2rem 0.65rem;
+	margin: clamp(1.75rem, 5.5vh, 3.25rem) auto 0;
+	padding: 0.35rem 0.85rem;
 	border: 1px solid #fff5;
 	border-radius: 999px;
 	background: rgb(0 0 0 / 35%);
 	color: #fff;
 	font: 500 0.875rem/1.4 var(--font-body);
 	white-space: nowrap;
-}
-
-.season-press-tag a {
-	color: inherit;
-	text-decoration: underline;
-	text-underline-offset: 0.15em;
+	text-decoration: none;
 	pointer-events: auto;
+	transition:
+		background-color 200ms ease,
+		border-color 200ms ease,
+		box-shadow 220ms ease,
+		transform 220ms ease;
 }
 
-.season-banner::after {
-	content: '';
-	position: absolute;
-	inset: 0;
-	z-index: 0;
-	background: var(--season-banner-color, var(--blue));
-	pointer-events: none;
+.season-press-tag:hover,
+.season-press-tag:focus-visible {
+	background: rgb(255 255 255 / 20%);
+	border-color: #fffb;
+	box-shadow: 0 0.35rem 1rem rgb(0 0 0 / 35%);
+	transform: translateY(-2px);
+	text-decoration: none;
 }
 
-.season-banner::before {
-	content: '';
-	position: absolute;
-	z-index: 1;
-	inset: 0;
-	background: linear-gradient(
-		105deg,
-		transparent 32%,
-		rgba(255, 255, 255, 0.28) 50%,
-		transparent 68%
-	);
-	transform: translateX(-130%);
-	pointer-events: none;
+.season-press-tag:focus-visible {
+	outline: 2px solid #ffd400;
+	outline-offset: 3px;
 }
 
-.season-banner:hover,
-.season-banner:active {
-	background-color: var(--bg);
+.season-press-tag:active {
+	transform: translateY(0);
+	box-shadow: 0 0.15rem 0.5rem rgb(0 0 0 / 25%);
 }
 
-.season-banner:hover::after {
-	background: var(--season-banner-hover, var(--blue-soft));
-}
-
-.season-banner:active::after {
-	background: color-mix(in srgb, var(--season-banner-color, var(--blue)) 78%, #000);
-}
-
-body.nav-menu-open .season-banner {
-	visibility: hidden;
-}
-
-.season-banner:focus-visible {
-	outline: 2px solid #fff;
-	outline-offset: -3px;
-}
-
-.season-banner:disabled {
-	cursor: default;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-	.season-banner::before {
-		animation: season-banner-sheen 3.8s ease-in-out infinite;
-	}
-}
-
-@keyframes season-banner-sheen {
-	0%,
-	58% {
-		transform: translateX(-130%);
+@media (prefers-reduced-motion: reduce) {
+	.season-press-tag {
+		transition: background-color 200ms ease, border-color 200ms ease;
 	}
 
-	100% {
-		transform: translateX(130%);
+	.season-press-tag:hover,
+	.season-press-tag:focus-visible,
+	.season-press-tag:active {
+		transform: none;
 	}
 }
 
@@ -232,7 +160,7 @@ html.s2-scroll-lock body {
 	z-index: 4;
 	left: 0;
 	right: 0;
-	bottom: max(7vh, 3.25rem, env(safe-area-inset-bottom));
+	bottom: max(1.15rem, env(safe-area-inset-bottom));
 	margin: 0;
 	padding: 0 1.25rem;
 	text-align: center;
@@ -276,6 +204,10 @@ html.s2-scroll-lock body {
 @media (max-height: 560px) {
 	.s2-caption {
 		bottom: max(0.65rem, env(safe-area-inset-bottom));
+	}
+
+	.s2-caption .season-press-tag {
+		margin-top: 1rem;
 	}
 
 	.s2-winner {
