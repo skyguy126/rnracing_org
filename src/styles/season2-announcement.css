@@ -233,10 +233,9 @@ html.s2-scroll-lock body {
 		transparent 82%
 	);
 	background-size: 240% 100%;
-	background-position: 120% 0;
+	background-position: var(--s2-sheen, 58%) 0;
 	pointer-events: none;
 	mix-blend-mode: screen;
-	animation: s2-coin-sheen 2.4s ease-in-out infinite alternate;
 	-webkit-mask-image: url('/season-2/season-2-emblem-transparent.svg');
 	mask-image: url('/season-2/season-2-emblem-transparent.svg');
 	-webkit-mask-size: contain;
@@ -245,16 +244,6 @@ html.s2-scroll-lock body {
 	mask-repeat: no-repeat;
 	-webkit-mask-position: center;
 	mask-position: center;
-}
-
-@keyframes s2-coin-sheen {
-	from {
-		background-position: 120% 0;
-	}
-
-	to {
-		background-position: -20% 0;
-	}
 }
 
 .s2-a11y {

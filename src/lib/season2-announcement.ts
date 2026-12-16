@@ -442,6 +442,7 @@ function createSession(overlay: HTMLElement, reduced: boolean) {
 
 		resize();
 		renderer.setAnimationLoop(() => {
+			if (emblem.sheen.visible) syncSheenToPose(emblem);
 			renderer?.render(scene, camera);
 		});
 		window.addEventListener('resize', resize);
@@ -721,6 +722,15 @@ function createSession(overlay: HTMLElement, reduced: boolean) {
 		};
 	}
 
+	function syncSheenToPose(emblem: { spin: THREE_NS.Group; sheen: THREE_NS.Mesh }) {
+		const sweep = emblem.sheen.userData.sweep as { value: number } | undefined;
+		if (!sweep) return;
+		// Fixed upper-right light: band slides only as the idle hover tilts the emblem.
+		const { x, y } = emblem.spin.rotation;
+		const next = 0.38 + Math.sin(y) * 0.55 + (x - 0.15) * 0.7;
+		sweep.value = Math.min(0.88, Math.max(0.12, next));
+	}
+
 	function startWebGLIdle(
 		gsap: GsapModule,
 		emblem: { spin: THREE_NS.Group; sheen: THREE_NS.Mesh },
@@ -728,6 +738,7 @@ function createSession(overlay: HTMLElement, reduced: boolean) {
 	) {
 		if (dismissed) return;
 		emblem.sheen.visible = true;
+		syncSheenToPose(emblem);
 		const baseY = emblem.spin.rotation.y;
 		loops.push(
 			gsap.to(emblem.spin.position, {
@@ -746,17 +757,6 @@ function createSession(overlay: HTMLElement, reduced: boolean) {
 				repeat: -1,
 				ease: 'sine.inOut',
 			}),
-			gsap.fromTo(
-				emblem.sheen.userData.sweep as { value: number },
-				{ value: 0.2 },
-				{
-					value: 0.8,
-					duration: 1.7,
-					yoyo: true,
-					repeat: -1,
-					ease: 'sine.inOut',
-				},
-			),
 		);
 	}
 
@@ -899,14 +899,25 @@ function createSession(overlay: HTMLElement, reduced: boolean) {
 			tl.call(() => {
 				if (dismissed) return;
 				coin.classList.add('is-idle');
+				coin.style.setProperty('--s2-sheen', '58%');
+				const startRotY = Number(gsap.getProperty(coin, 'rotationY')) || 0;
+				const idle = { t: 0 };
 				loops.push(
-					gsap.to(coin, {
-						y: restY - window.innerHeight * 0.015,
-						rotationY: '+=17',
+					gsap.to(idle, {
+						t: 1,
 						duration: 1.15,
 						yoyo: true,
 						repeat: -1,
 						ease: 'sine.inOut',
+						onUpdate() {
+							const t = idle.t;
+							gsap.set(coin, {
+								y: restY - window.innerHeight * 0.015 * t,
+								rotationY: startRotY + 17 * t,
+							});
+							// Fixed-light sheen follows the same hover amount as WebGL.
+							coin.style.setProperty('--s2-sheen', `${58 - t * 48}%`);
+						},
 					}),
 				);
 			}, [], 4.45);
