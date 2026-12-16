@@ -1232,7 +1232,6 @@ export function initGalleryBook(root: HTMLElement, lightbox: GalleryLightboxApi)
 		const dest = stepIndex(current, runtime.totalPageCount, runtime.mode, direction);
 		if (dest === current) return;
 		lastDirection = direction;
-		pauseFloat(true);
 		flipping = true;
 		refreshControls();
 		const imagesReady = warmSpreads(runtime, current, direction);
@@ -1282,7 +1281,6 @@ export function initGalleryBook(root: HTMLElement, lightbox: GalleryLightboxApi)
 		if (runtime.pageFlip.getCurrentPageIndex() <= 0) return;
 		const current = runtime.pageFlip.getCurrentPageIndex();
 		lastDirection = 1;
-		pauseFloat(true);
 		flipping = true;
 		refreshControls();
 		const imagesReady = warmIndexes(runtime, [current, 0, stepIndex(0, runtime.totalPageCount, runtime.mode, 1)]);
@@ -1351,7 +1349,17 @@ export function initGalleryBook(root: HTMLElement, lightbox: GalleryLightboxApi)
 		event.preventDefault();
 	});
 
+	const isTypingTarget = (target: EventTarget | null) => {
+		if (!(target instanceof HTMLElement)) return false;
+		if (target.isContentEditable) return true;
+		const tag = target.tagName;
+		return tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
+	};
+
 	const onKeyDown = (event: KeyboardEvent) => {
+		if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey) return;
+		if (isTypingTarget(event.target)) return;
+
 		if (event.key === 'Escape') {
 			if (lightbox.isOpen()) {
 				event.preventDefault();
@@ -1365,16 +1373,17 @@ export function initGalleryBook(root: HTMLElement, lightbox: GalleryLightboxApi)
 			return;
 		}
 
-		if (!ready || navigationLocked() || lightbox.isOpen() || flipping) return;
-		if (event.key === 'ArrowLeft') {
-			event.preventDefault();
-			beginFlip(-1);
-		} else if (event.key === 'ArrowRight') {
-			event.preventDefault();
-			beginFlip(1);
-		}
+		if (!ready || navigationLocked() || lightbox.isOpen()) return;
+
+		const left = event.key === 'ArrowLeft' || event.code === 'ArrowLeft';
+		const right = event.key === 'ArrowRight' || event.code === 'ArrowRight';
+		if (!left && !right) return;
+
+		event.preventDefault();
+		if (flipping || event.repeat) return;
+		beginFlip(left ? -1 : 1);
 	};
-	document.addEventListener('keydown', onKeyDown);
+	window.addEventListener('keydown', onKeyDown, true);
 
 	const rebuildFromResize = async () => {
 		if (destroyed || !metas) return;
@@ -1449,7 +1458,7 @@ export function initGalleryBook(root: HTMLElement, lightbox: GalleryLightboxApi)
 		}
 		window.clearTimeout(resizeTimer);
 		window.clearTimeout(flipWatch);
-		document.removeEventListener('keydown', onKeyDown);
+		window.removeEventListener('keydown', onKeyDown, true);
 		window.removeEventListener('resize', onResize);
 		window.removeEventListener('orientationchange', onResize);
 		lightbox.setOnClose(null);

@@ -1,5 +1,21 @@
 export const pressReleases = [
 	{
+		slug: 'as-seen-on-the-news',
+		title: 'RN Racing Breaks Into Mainstream Media',
+		published: '2026-12-16T09:00',
+		summary: 'RN Racing announced its first appearance in mainstream media.',
+		intro:
+			'RN Racing today confirmed a breakthrough in mainstream media. By that, we mean several seconds of a YouTube video from the people who organize the races we attend in ninja outfits.',
+		body: [
+			'Footage includes us accepting an award we wanted, then selling fruit to fund street dogs. We remain unrepentant on both counts.',
+			'This press release was definitely written by humans.',
+		],
+		youtube: {
+			id: 'icpsf9Yq9SU',
+			title: 'Lemons on Ice · Buttonwillow 2026 · 24 Hours of Lemons',
+		},
+	},
+	{
 		slug: 'board-removes-new-ceo',
 		title: 'Board Removes New CEO After Falling for Honeypot',
 		published: '2026-11-22T12:00',
