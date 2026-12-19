@@ -40,13 +40,13 @@ export type NavDropdown = {
 	type: 'dropdown';
 	id: string;
 	label: string;
-	items: readonly { href: string; label: string; lemonRain?: boolean }[];
+	items: readonly { href: string; label: string; lemonRain?: boolean; rnModeOnly?: boolean }[];
 };
 
 export type NavItem = NavLink | NavDropdown;
 
 /** Grouped navbar: top-level labels + dropdown children (Cloudflare-style). */
-export const NAV_ITEMS = [
+export const NAV_ITEMS: readonly NavItem[] = [
 	{ type: 'link', href: '/', label: 'Home' },
 	{
 		type: 'dropdown',
@@ -76,11 +76,12 @@ export const NAV_ITEMS = [
 			{ href: '/community', label: 'The Community' },
 			{ href: '/press-releases', label: 'Press Release' },
 			{ href: '/store', label: 'Store', lemonRain: true },
+			{ href: 'https://rnflix.pages.dev', label: 'RNFlix', rnModeOnly: true },
 
 		],
 	},
 	{ type: 'link', href: '/investors-faq', label: 'For Investors' },
-] as const satisfies readonly NavItem[];
+];
 
 export function getPage(href: PageHref) {
 	const page = PAGES.find((entry) => entry.href === href);

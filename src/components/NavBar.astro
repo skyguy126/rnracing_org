@@ -64,7 +64,7 @@ const groupActive = (items: readonly { href: string }[]) => items.some((item) =>
 										{item.items.map((link) => {
 											const isDesign = !!link.lemonRain;
 											return (
-												<li role="none" class:list={[{ 'nav-item--design': isDesign }]}>
+												<li role="none" class:list={[{ 'nav-item--design': isDesign }]} data-rn-mode-only={link.rnModeOnly ? '' : undefined}>
 													<a
 														class:list={[
 															'nav-link',
@@ -162,7 +162,7 @@ const groupActive = (items: readonly { href: string }[]) => items.some((item) =>
 								<div class="nav-accordion-inner">
 									<ul class="nav-accordion-list">
 										{item.items.map((link) => (
-											<li>
+											<li data-rn-mode-only={link.rnModeOnly ? '' : undefined}>
 												<a
 													class:list={[
 														'nav-link',
@@ -208,6 +208,10 @@ const groupActive = (items: readonly { href: string }[]) => items.some((item) =>
 </style>
 
 <style>
+	:global(:root:not([data-rn-mode])) [data-rn-mode-only] {
+		display: none;
+	}
+
 	.site-header {
 		position: sticky;
 		top: 0;
