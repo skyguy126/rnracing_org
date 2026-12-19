@@ -5,6 +5,7 @@
 
 <div class="rn-splash" hidden>
 	<div class="rn-splash__card">
+		<button class="rn-splash__close" type="button" aria-label="Dismiss RN mode banner">×</button>
 		<div class="rn-splash__copy">
 			<p class="rn-splash__title">
 				<span class="rn-splash__title-icon" aria-hidden="true">🥷</span>
@@ -87,12 +88,10 @@
 			el.classList.remove('is-playing');
 			void el.offsetWidth;
 			el.classList.add('is-playing');
-			splashHideTimer = window.setTimeout(function () {
-				el.hidden = true;
-				el.classList.remove('is-playing');
-			}, 5650);
+			splashHideTimer = window.setTimeout(hideSplash, 5650);
 		}
 
+		document.querySelector('.rn-splash__close')?.addEventListener('click', hideSplash);
 		apply(read());
 
 		if (!window.__rnModeBound) {
@@ -195,6 +194,29 @@
 		animation: rn-splash-card 5.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 	}
 
+	.rn-splash__close {
+		position: absolute;
+		top: 0.5rem;
+		right: 0.5rem;
+		z-index: 3;
+		display: grid;
+		place-items: center;
+		width: 2.75rem;
+		height: 2.75rem;
+		border: 1px solid var(--border, #27272a);
+		border-radius: 50%;
+		background: var(--bg, #09090b);
+		color: var(--text, #fafafa);
+		font: 1.5rem/1 system-ui, sans-serif;
+		cursor: pointer;
+		pointer-events: auto;
+	}
+
+	.rn-splash__close:focus-visible {
+		outline: 2px solid currentColor;
+		outline-offset: 2px;
+	}
+
 	.rn-splash__copy {
 		position: relative;
 		z-index: 2;
@@ -202,7 +224,7 @@
 		flex-direction: column;
 		align-items: center;
 		gap: clamp(1rem, 2.4vw, 1.75rem);
-		padding: clamp(1.75rem, 5vw, 3.5rem) clamp(1.25rem, 4vw, 3.25rem);
+		padding: clamp(3.5rem, 5vw, 4rem) clamp(1.25rem, 4vw, 3.25rem) clamp(1.75rem, 5vw, 3.5rem);
 		text-align: center;
 	}
 
