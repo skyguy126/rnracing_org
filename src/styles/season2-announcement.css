@@ -253,13 +253,18 @@ html.s2-scroll-lock body {
 	pointer-events: none;
 }
 
-.s2-dismiss {
+.s2-controls {
 	position: absolute;
 	top: max(0.75rem, env(safe-area-inset-top));
 	right: max(0.75rem, env(safe-area-inset-right));
+	display: flex;
+	gap: 0.5rem;
+}
+
+.s2-controls button {
 	display: grid;
 	place-items: center;
-	width: 2.75rem;
+	min-width: 2.75rem;
 	height: 2.75rem;
 	padding: 0;
 	border: 1px solid rgba(255, 255, 255, 0.32);
@@ -276,11 +281,22 @@ html.s2-scroll-lock body {
 	-webkit-backdrop-filter: blur(8px);
 }
 
-.s2-dismiss:hover {
+.s2-controls button:hover {
 	background: rgba(9, 9, 11, 0.68);
 }
 
-.s2-dismiss:focus-visible {
+.s2-controls .s2-mute {
+	padding-inline: 0.75rem;
+	font-size: 0.875rem;
+	font-weight: 700;
+}
+
+.s2-controls .s2-mute[aria-pressed='true'] {
+	background: #ffd400;
+	color: #101018;
+}
+
+.s2-controls button:focus-visible {
 	outline: 2px solid #fff;
 	outline-offset: 3px;
 }

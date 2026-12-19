@@ -228,13 +228,15 @@ function createSession(overlay: HTMLElement, reduced: boolean) {
 	const fallback = overlay.querySelector<HTMLElement>('[data-s2-fallback]');
 	const coin = overlay.querySelector<HTMLElement>('[data-s2-coin]');
 	const caption = overlay.querySelector<HTMLElement>('[data-s2-caption]');
+	const muteButton = overlay.querySelector<HTMLButtonElement>('[data-s2-mute]');
 	const dismiss = overlay.querySelector<HTMLButtonElement>('[data-s2-dismiss]');
 	const faces = Array.from(overlay.querySelectorAll<HTMLImageElement>('[data-s2-face]'));
 
-	if (!webglCanvas || !confettiCanvas || !fallback || !coin || !caption || !dismiss) {
+	if (!webglCanvas || !confettiCanvas || !fallback || !coin || !caption || !muteButton || !dismiss) {
 		throw new Error('Season 2 announcement markup is incomplete');
 	}
 
+	const mute = muteButton;
 	const scrollY = window.scrollY;
 	const inertNodes: HTMLElement[] = [];
 	let disposed = false;
@@ -251,6 +253,13 @@ function createSession(overlay: HTMLElement, reduced: boolean) {
 	let music: HTMLAudioElement | null = null;
 	let musicFrame = 0;
 
+	const onMute = (event: MouseEvent) => {
+		event.stopPropagation();
+		const muted = mute.getAttribute('aria-pressed') !== 'true';
+		mute.setAttribute('aria-pressed', String(muted));
+		if (music) music.muted = muted;
+	};
+
 	const onKeyDown = (event: KeyboardEvent) => {
 		if (event.key === 'Escape') {
 			event.preventDefault();
@@ -259,7 +268,7 @@ function createSession(overlay: HTMLElement, reduced: boolean) {
 		}
 
 		if ([' ', 'ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End'].includes(event.key)) {
-			if (event.target === dismiss && (event.key === ' ' || event.key === 'Enter')) return;
+			if (event.key === ' ' && (event.target === dismiss || event.target === mute)) return;
 			event.preventDefault();
 		}
 	};
@@ -296,6 +305,7 @@ function createSession(overlay: HTMLElement, reduced: boolean) {
 	function startMusic() {
 		const audio = new Audio(MUSIC_URL);
 		audio.preload = 'auto';
+		audio.muted = mute.getAttribute('aria-pressed') === 'true';
 		audio.volume = 0;
 		music = audio;
 		void audio.play().then(
@@ -343,6 +353,7 @@ function createSession(overlay: HTMLElement, reduced: boolean) {
 		window.addEventListener('keydown', onKeyDown);
 		window.addEventListener('wheel', preventGesture, { passive: false });
 		window.addEventListener('touchmove', preventGesture, { passive: false });
+		mute.addEventListener('click', onMute);
 		overlay.addEventListener('click', requestClose);
 		window.setTimeout(() => dismiss.focus(), 30);
 	}
@@ -1004,6 +1015,7 @@ function createSession(overlay: HTMLElement, reduced: boolean) {
 		window.removeEventListener('keydown', onKeyDown);
 		window.removeEventListener('wheel', preventGesture);
 		window.removeEventListener('touchmove', preventGesture);
+		mute.removeEventListener('click', onMute);
 		overlay.removeEventListener('click', requestClose);
 
 		document.documentElement.classList.remove('s2-scroll-lock');
