@@ -5,10 +5,9 @@ export const pressReleases = [
 		published: '2026-12-16T09:00',
 		summary: 'RN Racing announced its first appearance in mainstream media.',
 		intro:
-			'RN Racing today confirmed a breakthrough in mainstream media. By that, we mean several seconds of a YouTube video from the people who organize the races we attend in ninja outfits.',
+			'In a further blow to the legitimacy of the modern media landscape, RN Racing has been given a starring role in the official 24 Hours of Lemons documentary about the Buttonwillow 2026 race.',
 		body: [
-			'Footage includes us accepting an award we wanted, then selling fruit to fund street dogs. We remain unrepentant on both counts.',
-			'This press release was definitely written by humans.',
+			'From showing us competing with each other in an ill-conceived footrace that resulted in one of our most senior and wisest staff members absolutely eating shit at 0:46 to having our award highlighted as the finale of the doc starting at 12:40, RN Racing has now become one of the most esteemed and eminent teams at 24 Hours of Lemons. We will absolutely definitely totally not let this get to our heads. We promise.',
 		],
 		youtube: {
 			id: 'icpsf9Yq9SU',
