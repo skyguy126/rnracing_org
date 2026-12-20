@@ -7,7 +7,7 @@ export const pressReleases = [
 		intro:
 			'In a further blow to the legitimacy of the modern media landscape, RN Racing has been given a starring role in the official 24 Hours of Lemons documentary about the Buttonwillow 2026 race.',
 		body: [
-			'From showing us competing with each other in an ill-conceived footrace that resulted in one of our most senior and wisest staff members absolutely eating shit at 0:46 to having our award highlighted as the finale of the doc starting at 12:40, RN Racing has now become one of the most esteemed and eminent teams at 24 Hours of Lemons. We will absolutely definitely totally not let this get to our heads. We promise.',
+			'From showing us competing with each other in an ill-conceived footrace that resulted in one of our wisest and most senior staff members absolutely eating shit at 0:46 to having our award highlighted as the finale of the doc starting at 12:40, RN Racing has now become one of the most esteemed and eminent teams at 24 Hours of Lemons. We will absolutely definitely totally will not let this get to our heads. We promise.',
 		],
 		youtube: {
 			id: 'icpsf9Yq9SU',
