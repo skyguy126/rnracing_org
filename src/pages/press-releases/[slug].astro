@@ -25,6 +25,22 @@ const { release } = Astro.props;
 		{release.body.map((paragraph) => (
 			<p>{paragraph.split(/\*([^*]+)\*/).map((part, index) => index % 2 ? <em>{part}</em> : part)}</p>
 		))}
+		{release.video && (
+			<figure class="press-embed">
+				<video class="press-media" src={release.video.src} controls playsinline preload="metadata" aria-label={release.video.caption}>
+					<a href={release.video.src}>Download the inauguration video</a>
+				</video>
+				<figcaption>{release.video.caption}</figcaption>
+			</figure>
+		)}
+		{release.image && (
+			<figure class="press-embed">
+				<a href={release.image.src}>
+					<img class="press-media" src={release.image.src} alt={release.image.alt} width={release.image.width} height={release.image.height} loading="lazy" />
+				</a>
+				<figcaption>{release.image.caption}</figcaption>
+			</figure>
+		)}
 		{release.youtube && (
 			<figure class="press-embed">
 				<div class="press-embed__frame">

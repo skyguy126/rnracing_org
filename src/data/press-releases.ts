@@ -15,6 +15,28 @@ export const pressReleases = [
 		},
 	},
 	{
+		slug: 'twixs-hope-on-wheels',
+		title: 'Twix’s Hope on Wheels Inaugurated in Khamgaon',
+		published: '2026-12-02',
+		summary: 'RN Racing’s Buttonwillow 2026 fundraiser paid for an electric animal rescue ambulance in Maharashtra, India.',
+		intro: 'The money we raised at Buttonwillow 2026 was used to buy an electric animal rescue ambulance, which was inaugurated today. It’s called Twix’s Hope on Wheels, named after former RN Racing CEO Nyle Arora’s dog, Twix.',
+		body: [
+			'The ambulance was donated to People for Animals Khamgaon in Maharashtra, India, and will help street dogs in the area get medical care around the clock.',
+			'The ambulance is currently more functional than our own race car.',
+		],
+		video: {
+			src: '/fundraiser/ambulance-inauguration.mp4',
+			caption: 'The inauguration of Twix’s Hope on Wheels.',
+		},
+		image: {
+			src: '/fundraiser/ambulance-inauguration-newspaper.png',
+			alt: 'Lokopachar newspaper page with the animal rescue ambulance inauguration notice in the lower-right corner.',
+			caption: 'The inauguration notice in Lokopachar.',
+			width: 916,
+			height: 1387,
+		},
+	},
+	{
 		slug: 'board-removes-new-ceo',
 		title: 'Board Removes New CEO After Falling for Honeypot',
 		published: '2026-11-22T12:00',

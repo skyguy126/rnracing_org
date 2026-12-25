@@ -69,6 +69,8 @@
 	display: block;
 	width: 100%;
 	height: auto;
+	aspect-ratio: 3 / 2;
+	object-fit: contain;
 }
 
 .community-feature__photo {
@@ -79,8 +81,8 @@
 .community-feature__photo img {
 	display: block;
 	width: 100%;
-	aspect-ratio: 3 / 2;
-	object-fit: contain;
+	height: auto;
+	border-radius: 0.5rem;
 }
 
 .community-feature__photo figcaption,
@@ -103,6 +105,13 @@
 
 .community-award__label {
 	margin-top: 0.65rem;
+}
+
+.community-award__emblem {
+	display: block;
+	width: min(100%, 13rem);
+	height: auto;
+	margin-top: 0.75rem;
 }
 
 .community-award h2 {

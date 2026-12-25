@@ -60,3 +60,14 @@
 .press-embed figcaption a {
 	color: var(--accent);
 }
+
+.press-media {
+	display: block;
+	max-width: 100%;
+	height: auto;
+	border-radius: 0.75rem;
+}
+
+video.press-media {
+	max-height: 70vh;
+}
