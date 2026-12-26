@@ -12,16 +12,11 @@ export const SITE = {
 export const PAGES = [
 	{ href: '/', slug: 'home', label: 'Home', heading: 'RN Racing' },
 	{ href: '/the-car', slug: 'the-car', label: 'The Car', heading: 'The Car' },
-	{ href: '/org-chart', slug: 'org-chart', label: 'The Crew', heading: 'The Crew' },
+	{ href: '/the-crew', slug: 'the-crew', label: 'The Crew', heading: 'The Crew' },
 	{ href: '/gallery', slug: 'gallery', label: 'Gallery', heading: 'Gallery' },
 	{ href: '/the-timeline', slug: 'the-timeline', label: 'The Timeline', heading: 'The Timeline' },
 	{ href: '/values', slug: 'values', label: 'Values', heading: 'Values' },
-	{
-		href: '/investors-faq',
-		slug: 'investors-faq',
-		label: 'Investors',
-		heading: 'Investors',
-	},
+	{ href: '/investors', slug: 'investors', label: 'Investors', heading: 'Investors' },
 	{ href: '/who-we-are', slug: 'who-we-are', label: 'Who We Are', heading: 'Who We Are' },
 	{ href: '/press-release', slug: 'press-release', label: 'Press Release', heading: 'Press Release' },
 	{ href: '/the-community', slug: 'the-community', label: 'The Community', heading: 'The Community' },
@@ -54,7 +49,7 @@ export const NAV_ITEMS: readonly NavItem[] = [
 		label: 'The Crew',
 		items: [
 			{ href: '/who-we-are', label: 'Who We Are' },
-			{ href: '/org-chart', label: 'Org Chart' },
+			{ href: '/the-crew', label: 'Org Chart' },
 			{ href: '/values', label: 'Values' },
 		],
 	},
@@ -75,12 +70,11 @@ export const NAV_ITEMS: readonly NavItem[] = [
 		items: [
 			{ href: '/the-community', label: 'The Community' },
 			{ href: '/press-release', label: 'Press Release' },
-			{ href: '/store', label: 'Store', lemonRain: true },
 			{ href: 'https://rnflix.pages.dev', label: 'RNFlix', rnModeOnly: true },
-
+			{ href: '/store', label: 'Store', lemonRain: true },
 		],
 	},
-	{ type: 'link', href: '/investors-faq', label: 'For Investors' },
+	{ type: 'link', href: '/investors', label: 'For Investors' },
 ];
 
 export function getPage(href: PageHref) {

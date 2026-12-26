@@ -1,4 +1,4 @@
-/** Digital goods bought with store credit earned in the Fruit Ninja game on /design. */
+/** Digital goods bought with store credit earned in the Fruit Ninja game on /the-dojo. */
 export const STORE_ITEMS = [
 	{
 		id: 'ninja-hood-ornament',

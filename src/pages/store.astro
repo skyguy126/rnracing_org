@@ -6,7 +6,7 @@ import { GAME_RULES, STORE_ITEMS, STORE_SALE, listPrice } from '../data/store';
 import '../styles/pages/store.css';
 
 const page = getPage('/store');
-const PLAY_HREF = '/design?from=store';
+const PLAY_HREF = '/the-dojo?from=store';
 ---
 
 <BaseLayout
@@ -145,7 +145,7 @@ const PLAY_HREF = '/design?from=store';
 				btn.dataset.buy = id;
 				btn.textContent = `Buy for ${cost.toLocaleString('en-US')}`;
 			} else {
-				btn.href = '/design?from=store';
+				btn.href = '/the-dojo?from=store';
 				btn.textContent = `Play to earn · ${(cost - save.credit).toLocaleString('en-US')} to go`;
 			}
 		});
