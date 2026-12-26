@@ -7,6 +7,11 @@ export default defineConfig({
 	outDir: 'docs',
 	redirects: {
 		'/reveal': '/design',
+		'/crew': '/org-chart',
+		'/timeline': '/the-timeline',
+		'/community': '/the-community',
+		'/press-releases': '/press-release',
+		'/press-releases/[slug]': '/press-release/[slug]',
 	},
 	vite: {
 		optimizeDeps: {

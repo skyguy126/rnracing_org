@@ -5,7 +5,7 @@ import { formatReleaseDate, pressReleases } from '../../data/press-releases';
 import { getPage, pageTitle } from '../../data/site';
 import '../../styles/pages/press-releases.css';
 
-const page = getPage('/press-releases');
+const page = getPage('/press-release');
 ---
 
 <BaseLayout title={pageTitle(page.heading)} description="Official announcements from RN Racing.">
@@ -14,7 +14,7 @@ const page = getPage('/press-releases');
 		{pressReleases.map((release) => (
 			<li>
 				<time class="press-date" datetime={release.published}>{formatReleaseDate(release.published)}</time>
-				<h2><a href={`/press-releases/${release.slug}`}>{release.title}</a></h2>
+				<h2><a href={`/press-release/${release.slug}`}>{release.title}</a></h2>
 				<p>{release.summary}</p>
 			</li>
 		))}

@@ -12,9 +12,9 @@ export const SITE = {
 export const PAGES = [
 	{ href: '/', slug: 'home', label: 'Home', heading: 'RN Racing' },
 	{ href: '/the-car', slug: 'the-car', label: 'The Car', heading: 'The Car' },
-	{ href: '/crew', slug: 'crew', label: 'The Crew', heading: 'The Crew' },
+	{ href: '/org-chart', slug: 'org-chart', label: 'The Crew', heading: 'The Crew' },
 	{ href: '/gallery', slug: 'gallery', label: 'Gallery', heading: 'Gallery' },
-	{ href: '/timeline', slug: 'timeline', label: 'The Timeline', heading: 'The Timeline' },
+	{ href: '/the-timeline', slug: 'the-timeline', label: 'The Timeline', heading: 'The Timeline' },
 	{ href: '/values', slug: 'values', label: 'Values', heading: 'Values' },
 	{
 		href: '/investors-faq',
@@ -23,8 +23,8 @@ export const PAGES = [
 		heading: 'Investors',
 	},
 	{ href: '/who-we-are', slug: 'who-we-are', label: 'Who We Are', heading: 'Who We Are' },
-	{ href: '/press-releases', slug: 'press-releases', label: 'Press Release', heading: 'Press Release' },
-	{ href: '/community', slug: 'community', label: 'The Community', heading: 'The Community' },
+	{ href: '/press-release', slug: 'press-release', label: 'Press Release', heading: 'Press Release' },
+	{ href: '/the-community', slug: 'the-community', label: 'The Community', heading: 'The Community' },
 	{ href: '/store', slug: 'store', label: 'Store', heading: 'The Store' },
 ] as const;
 
@@ -54,7 +54,7 @@ export const NAV_ITEMS: readonly NavItem[] = [
 		label: 'The Crew',
 		items: [
 			{ href: '/who-we-are', label: 'Who We Are' },
-			{ href: '/crew', label: 'Org Chart' },
+			{ href: '/org-chart', label: 'Org Chart' },
 			{ href: '/values', label: 'Values' },
 		],
 	},
@@ -64,7 +64,7 @@ export const NAV_ITEMS: readonly NavItem[] = [
 		label: 'The Garage',
 		items: [
 			{ href: '/the-car', label: 'The Car' },
-			{ href: '/timeline', label: 'The Timeline' },
+			{ href: '/the-timeline', label: 'The Timeline' },
 			{ href: '/gallery', label: 'Gallery' },
 		],
 	},
@@ -73,8 +73,8 @@ export const NAV_ITEMS: readonly NavItem[] = [
 		id: 'scene',
 		label: 'The Scene',
 		items: [
-			{ href: '/community', label: 'The Community' },
-			{ href: '/press-releases', label: 'Press Release' },
+			{ href: '/the-community', label: 'The Community' },
+			{ href: '/press-release', label: 'Press Release' },
 			{ href: '/store', label: 'Store', lemonRain: true },
 			{ href: 'https://rnflix.pages.dev', label: 'RNFlix', rnModeOnly: true },
 

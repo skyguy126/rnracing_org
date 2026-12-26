@@ -17,7 +17,7 @@ const { release } = Astro.props;
 
 <BaseLayout title={pageTitle(release.title)} description={release.summary}>
 	<article class="press-article">
-		<a class="press-back" href="/press-releases">← Press Release</a>
+		<a class="press-back" href="/press-release">← Press Release</a>
 		<PageHeader title={release.title}>
 			<time slot="lead" class="press-date" datetime={release.published}>{formatReleaseDate(release.published)}</time>
 		</PageHeader>
