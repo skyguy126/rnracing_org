@@ -1,0 +1,241 @@
+---
+import { formatReleaseDate, pressReleases } from '../data/press-releases';
+
+const items = pressReleases.slice(0, 3).map((release) => {
+	const publishedLabel = formatReleaseDate(release.published);
+	return {
+		href: `/press-release/${release.slug}`,
+		label: `${release.title}  ·  ${publishedLabel}  ·  ${release.location}`,
+		ariaLabel: `${release.title}, ${publishedLabel}, ${release.location}`,
+	};
+});
+const loopItems = items.length > 1 ? [...items, items[0]] : items;
+---
+
+{
+	items.length > 0 && (
+		<div class="press-ticker" data-press-ticker>
+			<div class="press-ticker__viewport" aria-live="polite">
+				<div class="press-ticker__track" data-press-ticker-track>
+					{loopItems.map((item, index) => {
+						const isClone = index >= items.length;
+						return (
+							<a
+								class:list={['press-ticker__item', { 'is-active': index === 0 }]}
+								href={item.href}
+								aria-label={item.ariaLabel}
+								aria-hidden={index === 0 ? undefined : 'true'}
+								tabindex={index === 0 ? undefined : -1}
+								data-press-ticker-item
+								data-clone={isClone ? '' : undefined}
+							>
+								{item.label}
+							</a>
+						);
+					})}
+				</div>
+			</div>
+		</div>
+	)
+}
+
+<script>
+	const HOLD_MS = 4200;
+	const MOVE_MS = 720;
+
+	function prefersReducedMotion() {
+		return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+	}
+
+	function setActiveItem(items: HTMLElement[], activeIndex: number) {
+		items.forEach((item, index) => {
+			const active = index === activeIndex;
+			item.classList.toggle('is-active', active);
+			item.toggleAttribute('aria-hidden', !active);
+			if (active) item.removeAttribute('tabindex');
+			else item.setAttribute('tabindex', '-1');
+		});
+	}
+
+	function initTicker(root: HTMLElement) {
+		const track = root.querySelector<HTMLElement>('[data-press-ticker-track]');
+		const items = [...root.querySelectorAll<HTMLElement>('[data-press-ticker-item]')];
+		if (!track || items.length < 2) return;
+
+		const realCount = items.filter((item) => !item.hasAttribute('data-clone')).length;
+		let index = 0;
+		let holdTimer = 0;
+		let moveTimer = 0;
+		let moving = false;
+
+		const itemHeight = () => items[0]?.getBoundingClientRect().height || 0;
+
+		const applyPosition = (nextIndex: number, animate: boolean) => {
+			if (!animate) {
+				items.forEach((item) => {
+					item.style.transition = 'none';
+				});
+			}
+
+			track.style.transition = animate
+				? `transform ${MOVE_MS}ms cubic-bezier(0.65, 0, 0.35, 1)`
+				: 'none';
+			track.style.transform = `translate3d(0, ${-nextIndex * itemHeight()}px, 0)`;
+			setActiveItem(items, nextIndex);
+
+			if (!animate) {
+				void track.offsetHeight;
+				items.forEach((item) => {
+					item.style.transition = '';
+				});
+			}
+		};
+
+		const schedule = () => {
+			window.clearTimeout(holdTimer);
+			if (prefersReducedMotion()) return;
+			holdTimer = window.setTimeout(advance, HOLD_MS);
+		};
+
+		const advance = () => {
+			if (moving || prefersReducedMotion() || getComputedStyle(root).display === 'none') {
+				schedule();
+				return;
+			}
+
+			moving = true;
+			index += 1;
+			applyPosition(index, true);
+
+			window.clearTimeout(moveTimer);
+			moveTimer = window.setTimeout(() => {
+				if (index >= realCount) {
+					index = 0;
+					applyPosition(0, false);
+				}
+				moving = false;
+				schedule();
+			}, MOVE_MS);
+		};
+
+		applyPosition(0, false);
+		schedule();
+
+		const onResize = () => {
+			if (moving) return;
+			applyPosition(index >= realCount ? 0 : index, false);
+		};
+		window.addEventListener('resize', onResize);
+		document.fonts?.ready.then(onResize);
+
+		const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+		motionQuery.addEventListener('change', () => {
+			window.clearTimeout(holdTimer);
+			window.clearTimeout(moveTimer);
+			moving = false;
+			index = 0;
+			applyPosition(0, false);
+			schedule();
+		});
+	}
+
+	document.querySelectorAll<HTMLElement>('[data-press-ticker]').forEach(initTicker);
+</script>
+
+<style>
+	.press-ticker {
+		--press-ticker-slot: 1.625rem;
+		flex: 1 1 auto;
+		min-width: 0;
+		align-self: stretch;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		padding-inline: clamp(1.15rem, 2.4vw, 1.85rem);
+	}
+
+	.press-ticker__viewport {
+		position: relative;
+		flex: 1 1 auto;
+		min-width: 0;
+		width: 100%;
+		height: var(--press-ticker-slot);
+		overflow: hidden;
+	}
+
+	.press-ticker__track {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		will-change: transform;
+	}
+
+	.press-ticker__item {
+		display: block;
+		flex: 0 0 var(--press-ticker-slot);
+		width: max-content;
+		max-width: 100%;
+		height: var(--press-ticker-slot);
+		min-width: 0;
+		overflow: hidden;
+		color: color-mix(in srgb, var(--muted) 62%, var(--text));
+		font-family: var(--font-body);
+		font-size: 0.9375rem;
+		font-weight: 500;
+		letter-spacing: 0.02em;
+		line-height: var(--press-ticker-slot);
+		text-align: center;
+		white-space: nowrap;
+		text-overflow: ellipsis;
+		text-decoration: none;
+		opacity: 0;
+		transition:
+			opacity 0.72s cubic-bezier(0.65, 0, 0.35, 1),
+			color 0.15s ease;
+	}
+
+	.press-ticker__item.is-active {
+		opacity: 1;
+	}
+
+	.press-ticker__item:hover,
+	.press-ticker__item:focus-visible {
+		color: var(--text);
+	}
+
+	.press-ticker__item:focus-visible {
+		outline: 2px solid color-mix(in srgb, var(--blue) 70%, transparent);
+		outline-offset: 2px;
+		border-radius: 0.25rem;
+	}
+
+	@media (max-width: 959px) {
+		.press-ticker {
+			display: none;
+		}
+	}
+
+	:global(.site-header.is-nav-collapsed) .press-ticker {
+		display: none;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.press-ticker__track {
+			transform: none !important;
+			transition: none !important;
+		}
+
+		.press-ticker__item {
+			transition: none;
+			transform: none;
+		}
+
+		.press-ticker__item:not(:first-child) {
+			display: none;
+		}
+
+		.press-ticker__item:first-child {
+			opacity: 1;
+		}
+	}
+</style>

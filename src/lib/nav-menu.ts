@@ -241,7 +241,7 @@ export function initNavMenu(root: HTMLElement) {
 	document.fonts?.ready.then(scheduleCollapse);
 
 	const observer = new ResizeObserver(scheduleCollapse);
-	for (const selector of ['.nav', '.brand', '.theme-toggle']) {
+	for (const selector of ['.nav', '.brand', '.theme-toggle', '.press-ticker']) {
 		const target = root.querySelector(selector);
 		if (target) observer.observe(target);
 	}
