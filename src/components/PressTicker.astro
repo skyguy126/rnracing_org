@@ -152,6 +152,7 @@ const loopItems = items.length > 1 ? [...items, items[0]] : items;
 		align-items: center;
 		justify-content: center;
 		padding-inline: clamp(1.15rem, 2.4vw, 1.85rem);
+		transform: translateY(1px);
 	}
 
 	.press-ticker__viewport {
@@ -178,7 +179,7 @@ const loopItems = items.length > 1 ? [...items, items[0]] : items;
 		height: var(--press-ticker-slot);
 		min-width: 0;
 		overflow: hidden;
-		color: color-mix(in srgb, var(--muted) 62%, var(--text));
+		color: color-mix(in srgb, var(--muted) 88%, transparent);
 		font-family: var(--font-body);
 		font-size: 0.9375rem;
 		font-weight: 500;
@@ -195,12 +196,12 @@ const loopItems = items.length > 1 ? [...items, items[0]] : items;
 	}
 
 	.press-ticker__item.is-active {
-		opacity: 1;
+		opacity: 0.82;
 	}
 
 	.press-ticker__item:hover,
 	.press-ticker__item:focus-visible {
-		color: var(--text);
+		color: color-mix(in srgb, var(--muted) 55%, var(--text));
 	}
 
 	.press-ticker__item:focus-visible {
@@ -235,7 +236,7 @@ const loopItems = items.length > 1 ? [...items, items[0]] : items;
 		}
 
 		.press-ticker__item:first-child {
-			opacity: 1;
+			opacity: 0.82;
 		}
 	}
 </style>
