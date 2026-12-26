@@ -34,7 +34,3 @@ export const galleryImages = [
 	{ src: 'https://media.munixnet.org/rnracing/gallery/026.jpg', width: 1707, height: 2560 },
 	{ src: 'https://media.munixnet.org/rnracing/gallery/027.jpg', width: 2560, height: 1707 },
 ] as const;
-
-export const GALLERY_PHOTO_COUNT = galleryImages.length;
-
-export type GalleryImageEntry = (typeof galleryImages)[number];
