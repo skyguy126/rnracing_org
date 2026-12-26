@@ -1,7 +1,8 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHeader from '../../components/PageHeader.astro';
-import { formatReleaseDate, pressReleases } from '../../data/press-releases';
+import PressMeta from '../../components/PressMeta.astro';
+import { pressReleases } from '../../data/press-releases';
 import { getPage, pageTitle } from '../../data/site';
 import '../../styles/pages/press-releases.css';
 
@@ -9,14 +10,56 @@ const page = getPage('/press-release');
 ---
 
 <BaseLayout title={pageTitle(page.heading)} description="Official announcements from RN Racing.">
-	<PageHeader title={page.heading} />
-	<ul class="press-list">
-		{pressReleases.map((release) => (
-			<li>
-				<time class="press-date" datetime={release.published}>{formatReleaseDate(release.published)}</time>
-				<h2><a href={`/press-release/${release.slug}`}>{release.title}</a></h2>
-				<p>{release.summary}</p>
-			</li>
-		))}
-	</ul>
+	<div class="press-index">
+		<PageHeader title={page.heading} />
+		<form class="press-search" role="search" data-press-search>
+			<label class="press-search__label" for="press-title-search">Search titles</label>
+			<input
+				id="press-title-search"
+				class="press-search__input"
+				type="search"
+				name="q"
+				placeholder="Search titles"
+				autocomplete="off"
+				spellcheck="false"
+			/>
+		</form>
+		<ul class="press-list">
+			{pressReleases.map((release) => (
+				<li data-press-title={release.title}>
+					<PressMeta published={release.published} location={release.location} />
+					<h2><a href={`/press-release/${release.slug}`}>{release.title}</a></h2>
+					<p>{release.summary}</p>
+				</li>
+			))}
+		</ul>
+		<p class="press-empty" data-press-empty hidden>No titles match that search.</p>
+	</div>
 </BaseLayout>
+
+<script>
+	const form = document.querySelector<HTMLFormElement>('[data-press-search]');
+	const input = document.querySelector<HTMLInputElement>('#press-title-search');
+	const items = [...document.querySelectorAll<HTMLElement>('.press-list li')];
+	const empty = document.querySelector<HTMLElement>('[data-press-empty]');
+
+	const filter = () => {
+		const query = input?.value.trim().toLowerCase() ?? '';
+		let visible = 0;
+
+		for (const item of items) {
+			const title = item.dataset.pressTitle?.toLowerCase() ?? '';
+			const match = !query || title.includes(query);
+			item.hidden = !match;
+			if (match) visible += 1;
+		}
+
+		if (empty) empty.hidden = visible > 0;
+	};
+
+	form?.addEventListener('submit', (event) => {
+		event.preventDefault();
+		filter();
+	});
+	input?.addEventListener('input', filter);
+</script>

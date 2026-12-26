@@ -1,3 +1,47 @@
+.press-index .page-header {
+	margin-bottom: 1.5rem;
+}
+
+.press-search {
+	margin: 0 0 1.75rem;
+	max-width: 28rem;
+}
+
+.press-search__label {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	padding: 0;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
+}
+
+.press-search__input {
+	display: block;
+	width: 100%;
+	min-height: 2.75rem;
+	padding: 0.65rem 0.9rem;
+	border: 1px solid var(--border);
+	border-radius: 0.625rem;
+	background: var(--surface);
+	color: var(--text);
+	font-family: var(--font-body);
+	font-size: 1rem;
+	line-height: 1.4;
+}
+
+.press-search__input::placeholder {
+	color: var(--muted);
+}
+
+.press-search__input:focus {
+	outline: 2px solid var(--accent);
+	outline-offset: 2px;
+}
+
 .press-list {
 	list-style: none;
 	margin: 0;
@@ -9,9 +53,38 @@
 	padding-block: 1.5rem;
 }
 
-.press-date {
+.press-meta {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.3rem 0.85rem;
+}
+
+.press-date,
+.press-location {
 	color: var(--muted);
+}
+
+.press-date {
 	font-variant-numeric: tabular-nums;
+}
+
+.press-location {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.3rem;
+	min-width: 0;
+}
+
+.press-location svg {
+	width: 0.95rem;
+	height: 0.95rem;
+	flex-shrink: 0;
+	color: var(--accent);
+}
+
+.press-article .page-header .lead {
+	max-width: none;
 }
 
 .press-list h2 {
@@ -22,6 +95,11 @@
 .press-list p {
 	margin: 0;
 	max-width: 65ch;
+}
+
+.press-empty {
+	margin: 1.5rem 0 0;
+	color: var(--muted);
 }
 
 .press-article {
@@ -70,4 +148,14 @@
 
 video.press-media {
 	max-height: 70vh;
+}
+
+@media (max-width: 640px) {
+	.press-search {
+		max-width: none;
+	}
+
+	.press-list h2 {
+		overflow-wrap: anywhere;
+	}
 }

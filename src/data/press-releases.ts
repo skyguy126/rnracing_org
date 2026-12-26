@@ -2,7 +2,8 @@ export const pressReleases = [
 	{
 		slug: 'as-seen-on-the-news',
 		title: 'RN Racing Breaks Into Mainstream Media',
-		published: '2026-12-16T09:00',
+		published: '2026-12-16T09:33',
+		location: 'Bay Area, CA',
 		summary: 'RN Racing announced its first appearance in mainstream media.',
 		intro:
 			'In a further blow to the legitimacy of the modern media landscape, RN Racing has been given a starring role in the official 24 Hours of Lemons documentary about the Buttonwillow 2026 race.',
@@ -17,7 +18,8 @@ export const pressReleases = [
 	{
 		slug: 'twixs-hope-on-wheels',
 		title: 'Twix’s Hope on Wheels Inaugurated in Khamgaon',
-		published: '2026-12-02',
+		published: '2026-12-02T11:18',
+		location: 'Khamgaon, Maharashtra, India',
 		summary: 'RN Racing’s Buttonwillow 2026 fundraiser paid for an electric animal rescue ambulance in Maharashtra, India.',
 		intro: 'The money we raised at Buttonwillow 2026 was used to buy an electric animal rescue ambulance, which was inaugurated today. It’s called Twix’s Hope on Wheels, named after former RN Racing CEO Nyle Arora’s dog, Twix.',
 		body: [
@@ -39,7 +41,8 @@ export const pressReleases = [
 	{
 		slug: 'board-removes-new-ceo',
 		title: 'Board Removes New CEO After Falling for Honeypot',
-		published: '2026-11-22T12:00',
+		published: '2026-11-22T12:14',
+		location: 'Bay Area, CA',
 		summary: 'RN Racing’s board removed its newly appointed CEO after the executive fell for a honeypot.',
 		intro: "RN Racing's board decided to remove Siddharthen Sridhar from his position after the newly appointed CEO immediately fell for a woman who turned out to be a spy from a rival racing team.",
 		body: [
@@ -49,7 +52,8 @@ export const pressReleases = [
 	{
 		slug: 'board-appoints-new-ceo',
 		title: 'Board Appoints New CEO',
-		published: '2026-11-22T10:00',
+		published: '2026-11-22T10:14',
+		location: 'Bay Area, CA',
 		summary: 'RN Racing’s board announced the appointment of a new chief executive officer.',
 		intro: 'In a stunning move by the new board brought in by Notable Capital, CEO Nyle Arora has been exited and replaced by former HR intern, Siddharthen Sridhar.',
 		body: [
@@ -59,7 +63,8 @@ export const pressReleases = [
 	{
 		slug: 'notable-capital-series-a',
 		title: 'RN Racing Gets Series A Funding from Notable Capital',
-		published: '2026-11-21T10:07',
+		published: '2026-11-21T09:14',
+		location: 'Menlo Park, CA',
 		summary: 'RN Racing announced Series A funding from Notable Capital as the team heads into Season 3.',
 		intro: 'RN Racing announced Series A funding from Notable Capital as the team heads into Season 3. By that, we mean one of our team members recently got a job at Notable Capital and once paid us $328 in season 1 dues, which we are now counting as official VC funding.',
 		body: [
@@ -69,7 +74,8 @@ export const pressReleases = [
 	{
 		slug: 'halloween-meets-gasoline-buttonwillow-2026',
 		title: 'RN Racing wins Halloween Meets Gasoline Award at Buttonwillow 2026',
-		published: '2026-09-27T17:33',
+		published: '2026-09-27T17:38',
+		location: 'Buttonwillow Raceway Park, CA',
 		summary: 'RN Racing took home the Halloween Meets Gasoline Award at Buttonwillow in 2026.',
 		body: [
 			'The team brought a Fruit Ninja theme to race weekend, complete with ninja outfits and a fruit stand. The stand raised nearly $4,000 for Rosie’s Heroes, an animal rescue that provides care for street dogs.',

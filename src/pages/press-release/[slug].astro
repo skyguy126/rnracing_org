@@ -1,7 +1,8 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHeader from '../../components/PageHeader.astro';
-import { formatReleaseDate, pressReleases } from '../../data/press-releases';
+import PressMeta from '../../components/PressMeta.astro';
+import { pressReleases } from '../../data/press-releases';
 import { pageTitle } from '../../data/site';
 import '../../styles/pages/press-releases.css';
 
@@ -19,7 +20,7 @@ const { release } = Astro.props;
 	<article class="press-article">
 		<a class="press-back" href="/press-release">← Press Release</a>
 		<PageHeader title={release.title}>
-			<time slot="lead" class="press-date" datetime={release.published}>{formatReleaseDate(release.published)}</time>
+			<PressMeta slot="lead" published={release.published} location={release.location} />
 		</PageHeader>
 		<p>{release.intro ?? release.summary}</p>
 		{release.body.map((paragraph) => (

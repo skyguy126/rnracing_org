@@ -1,0 +1,28 @@
+---
+import { formatReleaseDate } from '../data/press-releases';
+
+interface Props {
+	published: string;
+	location: string;
+}
+
+const { published, location } = Astro.props;
+---
+
+<div class="press-meta">
+	<time class="press-date" datetime={published}>{formatReleaseDate(published)}</time>
+	<span class="press-location">
+		<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+			<path
+				fill="none"
+				stroke="currentColor"
+				stroke-width="1.75"
+				stroke-linecap="round"
+				stroke-linejoin="round"
+				d="M12 21s6.5-5.2 6.5-10.2A6.5 6.5 0 0 0 5.5 10.8C5.5 15.8 12 21 12 21Z"
+			></path>
+			<circle cx="12" cy="10.8" r="2.15" fill="none" stroke="currentColor" stroke-width="1.75"></circle>
+		</svg>
+		{location}
+	</span>
+</div>
