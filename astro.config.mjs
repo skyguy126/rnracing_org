@@ -8,13 +8,14 @@ export default defineConfig({
 	redirects: {
 		'/reveal': '/the-dojo',
 		'/design': '/the-dojo',
-		'/crew': '/the-crew',
-		'/org-chart': '/the-crew',
+		'/crew': '/org-chart',
+		'/the-crew': '/org-chart',
 		'/timeline': '/the-timeline',
 		'/community': '/the-community',
 		'/press-releases': '/press-release',
 		'/press-releases/[slug]': '/press-release/[slug]',
-		'/investors-faq': '/investors',
+		'/investors-faq': '/for-investors',
+		'/investors': '/for-investors',
 		'/the-store': '/store',
 	},
 	vite: {

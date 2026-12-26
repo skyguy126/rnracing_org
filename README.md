@@ -30,7 +30,7 @@ src/
 ├── data/             # Site constants (site.ts) and crew roster (crew.ts)
 ├── layouts/          # BaseLayout
 ├── lib/              # Theme toggle and home scroll helpers
-├── pages/            # index, the-timeline, the-crew, who-we-are, investors
+├── pages/            # index, the-timeline, org-chart, who-we-are, for-investors
 └── styles/
     ├── global.css
     ├── home-scroll.css
